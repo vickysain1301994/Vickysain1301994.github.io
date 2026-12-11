@@ -1,14 +1,99 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <!-- यहाँ GTM का पहला कोड चिपकाओ (Tag Manager से कॉपी किया हुआ) -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>मेरी प्रैक्टिस वेबसाइट</title>
+  <title>GA4 और GTM प्रैक्टिस साइट</title>
+
+  <!-- यहाँ GTM का पहला कोड (head वाला) पेस्ट करें -->
+
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+    nav a { margin-right: 15px; }
+    button, .btn { background: #1a73e8; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px 5px 5px 0; }
+    input, textarea { width: 100%; padding: 8px; margin: 5px 0 12px; box-sizing: border-box; }
+    section { margin: 30px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+  </style>
 </head>
 <body>
-  <!-- अगर Tag Manager ने noscript वाला दूसरा कोड दिया है तो उसे यहाँ चिपकाओ -->
-  <h1>नमस्ते, यह मेरी प्रैक्टिस वेबसाइट है</h1>
-  <p>यहाँ मैं GA4 और Tag Manager सीख रहा हूँ।</p>
+
+  <!-- यहाँ GTM का दूसरा कोड (noscript वाला) पेस्ट करें -->
+
+  <header>
+    <h1>मेरी प्रैक्टिस वेबसाइट</h1>
+    <nav>
+      <a href="index.html">होम</a>
+      <a href="#calculator">आयु कैलकुलेटर</a>
+      <a href="#contact">संपर्क</a>
+      <a href="https://www.google.com" target="_blank">बाहरी लिंक</a>
+    </nav>
+  </header>
+
+  <section id="buttons">
+    <h2>बटन क्लिक ट्रैकिंग</h2>
+    <button id="btn-signup" class="track-btn">साइन अप करें</button>
+    <button id="btn-buy" class="track-btn">अभी खरीदें</button>
+    <button id="btn-learn" class="track-btn">और जानें</button>
+  </section>
+
+  <section id="calculator">
+    <h2>आयु कैलकुलेटर</h2>
+    <label>अपनी जन्म तारीख चुनिए:</label>
+    <input type="date" id="dob">
+    <button id="calc-btn">आयु निकालें</button>
+    <p id="result"></p>
+  </section>
+
+  <section id="download">
+    <h2>फाइल डाउनलोड</h2>
+    <a class="btn" id="download-link" href="data:text/plain;charset=utf-8,Practice file" download="practice.txt">डाउनलोड करें</a>
+  </section>
+
+  <section id="contact">
+    <h2>संपर्क फॉर्म</h2>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="आपका नाम" required>
+      <input type="email" id="email" placeholder="ईमेल" required>
+      <textarea id="message" rows="3" placeholder="संदेश"></textarea>
+      <button type="submit">भेजें</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    // आयु कैलकुलेटर
+    document.getElementById('calc-btn').addEventListener('click', function () {
+      var dob = new Date(document.getElementById('dob').value);
+      if (isNaN(dob)) { document.getElementById('result').textContent = 'कृपया तारीख चुनिए'; return; }
+      var today = new Date();
+      var age = today.getFullYear() - dob.getFullYear();
+      var m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      document.getElementById('result').textContent = 'आपकी आयु ' + age + ' वर्ष है';
+      window.dataLayer.push({ event: 'age_calculated', age_value: age });
+    });
+
+    // फॉर्म सबमिट
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('form-status').textContent = 'धन्यवाद! आपका संदेश मिल गया।';
+      window.dataLayer.push({ event: 'form_submit_success', form_name: 'contact' });
+      this.reset();
+    });
+
+    // बटन क्लिक
+    document.querySelectorAll('.track-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        window.dataLayer.push({ event: 'button_click', button_id: b.id });
+      });
+    });
+
+    // डाउनलोड क्लिक
+    document.getElementById('download-link').addEventListener('click', function () {
+      window.dataLayer.push({ event: 'file_download_click' });
+    });
+  </script>
 </body>
 </html>
