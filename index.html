@@ -75,7 +75,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // आयु कैलकुलेटर
     document.getElementById('calc-btn').addEventListener('click', function () {
       var dob = new Date(document.getElementById('dob').value);
-      if (isNaN(dob)) { document.getElementById('result').textContent = 'कृपया तारीख चुनिए'; return; }
+      if (isNaN(dob) || dob > new Date()) { document.getElementById('result').textContent = 'कृपया सही तारीख चुनिए'; return; } { document.getElementById('result').textContent = 'कृपया तारीख चुनिए'; return; }
       var today = new Date();
       var age = today.getFullYear() - dob.getFullYear();
       var m = today.getMonth() - dob.getMonth();
