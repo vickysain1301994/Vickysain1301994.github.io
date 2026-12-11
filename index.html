@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GA4 और GTM प्रैक्टिस साइट</title>
 
- <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T5SWTWMC');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T5SWTWMC');</script>
+  <!-- End Google Tag Manager -->
 
   <style>
     body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; line-height: 1.6; }
@@ -23,10 +23,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5SWTWMC"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5SWTWMC"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <header>
     <h1>मेरी प्रैक्टिस वेबसाइट</h1>
@@ -75,20 +75,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     window.dataLayer = window.dataLayer || [];
 
     // आयु कैलकुलेटर
-  document.getElementById('calc-btn').addEventListener('click', function () {
-  var dob = new Date(document.getElementById('dob').value);
-  var toValue = document.getElementById('to-date').value;
-  var target = toValue ? new Date(toValue) : new Date();
-  if (isNaN(dob) || isNaN(target) || dob > target) {
-    document.getElementById('result').textContent = 'कृपया सही तारीखें चुनिए';
-    return;
-  }
-  var age = target.getFullYear() - dob.getFullYear();
-  var m = target.getMonth() - dob.getMonth();
-  if (m < 0 || (m === 0 && target.getDate() < dob.getDate())) age--;
-  document.getElementById('result').textContent = 'आपकी आयु ' + age + ' वर्ष है';
-  window.dataLayer.push({ event: 'age_calculated', age_value: age });
-});
+    document.getElementById('calc-btn').addEventListener('click', function () {
+      var dob = new Date(document.getElementById('dob').value);
+      var toValue = document.getElementById('to-date').value;
+      var target = toValue ? new Date(toValue) : new Date();
+      if (isNaN(dob) || isNaN(target) || dob > target) {
+        document.getElementById('result').textContent = 'कृपया सही तारीखें चुनिए';
+        return;
+      }
+      var age = target.getFullYear() - dob.getFullYear();
+      var m = target.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && target.getDate() < dob.getDate())) age--;
+      document.getElementById('result').textContent = 'आपकी आयु ' + age + ' वर्ष है';
+      window.dataLayer.push({ event: 'age_calculated', age_value: age });
+    });
+
     // फॉर्म सबमिट
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
