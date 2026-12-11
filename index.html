@@ -49,6 +49,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>आयु कैलकुलेटर</h2>
     <label>अपनी जन्म तारीख चुनिए:</label>
     <input type="date" id="dob">
+    <label>इस तारीख तक की आयु (खाली छोड़ें तो आज तक):</label>
+    <input type="date" id="to-date">
     <button id="calc-btn">आयु निकालें</button>
     <p id="result"></p>
   </section>
@@ -73,17 +75,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     window.dataLayer = window.dataLayer || [];
 
     // आयु कैलकुलेटर
-    document.getElementById('calc-btn').addEventListener('click', function () {
-      var dob = new Date(document.getElementById('dob').value);
-      if (isNaN(dob) || dob > new Date()) { document.getElementById('result').textContent = 'कृपया सही तारीख चुनिए'; return; } { document.getElementById('result').textContent = 'कृपया तारीख चुनिए'; return; }
-      var today = new Date();
-      var age = today.getFullYear() - dob.getFullYear();
-      var m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
-      document.getElementById('result').textContent = 'आपकी आयु ' + age + ' वर्ष है';
-      window.dataLayer.push({ event: 'age_calculated', age_value: age });
-    });
-
+  document.getElementById('calc-btn').addEventListener('click', function () {
+  var dob = new Date(document.getElementById('dob').value);
+  var toValue = document.getElementById('to-date').value;
+  var target = toValue ? new Date(toValue) : new Date();
+  if (isNaN(dob) || isNaN(target) || dob > target) {
+    document.getElementById('result').textContent = 'कृपया सही तारीखें चुनिए';
+    return;
+  }
+  var age = target.getFullYear() - dob.getFullYear();
+  var m = target.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && target.getDate() < dob.getDate())) age--;
+  document.getElementById('result').textContent = 'आपकी आयु ' + age + ' वर्ष है';
+  window.dataLayer.push({ event: 'age_calculated', age_value: age });
+});
     // फॉर्म सबमिट
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
